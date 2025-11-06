@@ -1,54 +1,73 @@
-import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { useAccount, useReadContract, useWriteContract } from "wagmi";
-import contractFile from "./abi/MarketBet.json";
+import { useEffect, useState } from "react";
 import { ethers } from "ethers";
+import {
+  useAccount,
+  useReadContract,
+  useWriteContract,
+} from "wagmi";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const contractAddress = "0x86f24e3C01A4b003Ad6c52dD761dF4BB435088bF";
-const abi = contractFile.abi;
+import Header from "./components/Header";
+import CreateMarketForm from "./components/CreateBetForm/CreateBetForm";
+import MarketsList from "./components/BetsList";
+import factoryAbi from "./abi/MarketBetFactory.json";
+
+const factoryAddress = "0x9B70d5696F1EC4Ff2e0De3B4B2E7a692b0d0fB9F";
 
 export default function App() {
   const { isConnected } = useAccount();
-  const { data: prediction } = useReadContract({ address: contractAddress, abi, functionName: "prediction" });
-  const { data: status } = useReadContract({ address: contractAddress, abi, functionName: "getStatus" });
-  const { writeContract } = useWriteContract();
+  const { writeContractAsync } = useWriteContract();
+  const [view, setView] = useState("view");
 
-  const handleBet = () =>
-    writeContract({
-      address: contractAddress,
-      abi,
-      functionName: "placeBet",
-      args: [true],
-      value: ethers.parseEther("0.01"),
-    });
+  const { data: marketsData, refetch } = useReadContract({
+    address: factoryAddress,
+    abi: factoryAbi.abi,
+    functionName: "getAllMarkets",
+  });
+
+  const markets = marketsData ?? [];
+
+  useEffect(() => {
+    const fetchMarkets = async () => {
+      try {
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        const contract = new ethers.Contract(factoryAddress, factoryAbi.abi, provider);
+        const allMarkets = await contract.getAllMarkets();
+        console.log("🧠 getAllMarkets manual:", allMarkets);
+      } catch (err) {
+        console.error("💥 Error manual getAllMarkets:", err);
+      }
+    };
+    fetchMarkets();
+  }, []);
 
   return (
-    <div style={{ background: "#0f172a", minHeight: "100vh", color: "#e2e8f0", fontFamily: "Inter, sans-serif" }}>
-      {/* Header */}
-      <div className="d-flex justify-content-between align-items-center p-3 border-bottom border-secondary">
-        <h3 className="fw-bold text-light m-0">MarketBet</h3>
-        <ConnectButton />
-      </div>
+    <div
+      style={{
+        background: "#0f172a",
+        minHeight: "100vh",
+        color: "#e2e8f0",
+        fontFamily: "Inter, sans-serif",
+      }}
+    >
+      <Header view={view} setView={setView} />
 
-      {/* Main */}
-      {isConnected && (
-        <div className="container py-5 d-flex justify-content-center">
-          <div className="card bg-dark border-0 shadow-sm" style={{ width: "22rem", borderRadius: "0.8rem" }}>
-            <div className="card-body text-center text-light">
-              <h5 className="text-info mb-3">Detalles de la Apuesta</h5>
-              <p className="mb-1">
-                <strong>Predicción:</strong>{" "}
-                <span style={{ color: "white" }}>{String(prediction)}</span>
-              </p>
-              <p>
-                <strong>Estado:</strong>{" "}
-                <span style={{ color: "white" }}>{String(status)}</span>
-              </p>
-              <button onClick={handleBet} className="btn btn-primary mt-2 w-100 fw-semibold">
-                Apostar 0.01 ETH
-              </button>
-            </div>
-          </div>
+      {!isConnected ? (
+        <div className="text-center mt-5">
+          <h5>Conectá tu wallet para continuar</h5>
+        </div>
+      ) : (
+        <div className="container py-5">
+          {view === "create" && (
+            <CreateMarketForm
+              factoryAddress={factoryAddress}
+              factoryAbi={factoryAbi.abi}
+              writeContract={writeContractAsync}
+              refetch={refetch}
+              setView={setView}
+            />
+          )}
+          {view === "view" && <MarketsList markets={markets} />}
         </div>
       )}
     </div>

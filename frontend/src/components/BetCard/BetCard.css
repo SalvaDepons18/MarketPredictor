@@ -1,0 +1,131 @@
+.market-card {
+  margin-bottom: 1.5rem;
+}
+
+.market-card-inner {
+  background: rgba(71, 85, 105, 0.55);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 1.2rem;
+  transition: 0.2s ease;
+}
+
+.market-card-inner:hover {
+  transform: translateY(-2px);
+  background: rgba(100, 116, 139, 0.55);
+}
+
+.market-card-body {
+  text-align: start;
+}
+
+.market-title {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.market-status {
+  color: #fff;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.15);
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.market-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.market-input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.market-input:focus {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.market-buttons {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.btn-yes,
+.btn-no {
+  flex: 1;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-yes {
+  background: #16a34a;
+}
+
+.btn-yes:hover {
+  background: #22c55e;
+}
+
+.btn-no {
+  background: #dc2626;
+}
+
+.btn-no:hover {
+  background: #ef4444;
+}
+
+.market-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.market-address {
+  color: #f8fafc;
+  word-break: break-all;
+  flex: 1;
+}
+
+.btn-copy {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: none;
+  font-size: 0.75rem;
+  border-radius: 0.4rem;
+  padding: 3px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.btn-copy:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.btn-copy.copied {
+  background: #22c55e;
+}

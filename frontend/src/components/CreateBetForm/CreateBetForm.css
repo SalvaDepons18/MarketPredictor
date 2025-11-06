@@ -1,0 +1,78 @@
+.create-form-container {
+  background: rgba(71, 85, 105, 0.55);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 1.8rem;
+  max-width: 26rem;
+  transition: 0.2s ease;
+}
+
+.create-form-container:hover {
+  transform: translateY(-2px);
+  background: rgba(100, 116, 139, 0.55);
+}
+
+.create-form-title {
+  color: #38bdf8;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.create-form-group {
+  margin-bottom: 1.2rem;
+}
+
+.create-form-label {
+  display: block;
+  color: #f8fafc;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.create-form-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.6rem 0.75rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.create-form-input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.create-form-input:focus {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.create-form-button {
+  background: #2563eb;
+  border: none;
+  width: 100%;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0;
+  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.create-form-button:hover {
+  background: #3b82f6;
+}
+
+.create-form-button:disabled {
+  background: #64748b;
+  cursor: not-allowed;
+}

@@ -29,8 +29,8 @@ contract MarketBet {
     error NotBetsWerePlaced();
     error AlreadyClaimed();
 
-    constructor(string memory _prediction, uint _finalDate) {
-        owner = msg.sender;
+    constructor(address _creator, string memory _prediction, uint _finalDate) {
+        owner = _creator;
         prediction = _prediction;
         finalDate = _finalDate;
     }
@@ -93,5 +93,13 @@ contract MarketBet {
         if (outcome == 1) return "Prediccion Finalizada resultado: Verdadero";
         if (outcome == 2) return "Prediccion Finalizada resultado: Falso";
         return "Estado desconocido";  
+    }
+
+    receive() external payable {
+        revert("Use placeBet() to send ETH");
+    }
+
+    fallback() external payable {
+        revert("Invalid call");
     }
 }
