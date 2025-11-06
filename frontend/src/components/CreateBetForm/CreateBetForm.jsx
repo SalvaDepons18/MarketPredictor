@@ -1,7 +1,7 @@
 import { useState } from "react";
-import StatusCard from "./StatusCard";
+import StatusCard from "../StatusCard";
 import { ethers } from "ethers";
-import "./CreateMarketForm.css"; // ✅ Import del CSS separado
+import "./CreateBetForm.css";
 
 export default function CreateMarketForm({
   factoryAddress,

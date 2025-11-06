@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useReadContract, useWriteContract } from "wagmi";
 import { ethers } from "ethers";
 import marketAbi from "../../abi/MarketBet.json";
-import "./MarketCard.css"; 
+import "./BetCard.css"; 
 
 export default function MarketCard({ address }) {
   const { writeContractAsync } = useWriteContract();
